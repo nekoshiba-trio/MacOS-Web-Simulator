@@ -53,7 +53,7 @@ A fully interactive macOS-style web simulator built with React — complete with
 ### Installation
 
 ```bash
-git clone https://github.com/LikhithSP/MacOS-Web-Simulator.git
+git clone https://github.com/chesterhsin/MacOS-Web-Simulator.git
 cd MacOS-Web-Simulator
 npm install
 ```

@@ -15,17 +15,17 @@ const OverviewTab = () => (
 
     {/* System Information */}
     <div className="flex-1 text-sm">
-      <h1 className="text-2xl font-normal text-white mb-0.5">macOS Tahoe</h1>
-      <p className="text-white/50 text-xs mb-6">Version 15.2.0 (24C101)</p>
+      <h1 className="text-2xl font-normal text-white mb-0.5">macOS 27.3.1</h1>
+      <p className="text-white/50 text-xs mb-6">Version 27.3.1 (24C101)</p>
 
       <div className="space-y-1.5">
         <div className="flex">
-          <span className="text-white/50 w-28">iMac</span>
-          <span className="text-white/90">(Retina 5K, 2019) - iMac19,1</span>
+          <span className="text-white/50 w-28">MacBook Pro PROLED XDR</span>
+          <span className="text-white/90">(Retina 5K, 2019) - MacBook Pro PROLED XDR19,1</span>
         </div>
         <div className="flex">
           <span className="text-white/50 w-28">Processor</span>
-          <span className="text-white/90">Intel(R) Core(TM) i7-9700 CPU @ 3.00GHz</span>
+          <span className="text-white/90">Apple M6 Max CPU @ 3.00GHz</span>
         </div>
         <div className="flex">
           <span className="text-white/50 w-28">Memory</span>
@@ -37,7 +37,7 @@ const OverviewTab = () => (
         </div>
         <div className="flex">
           <span className="text-white/50 w-28">Display</span>
-          <span className="text-white/90">ARIRANG (3840 x 2160)</span>
+          <span className="text-white/90"></span>
         </div>
         <div className="flex">
           <span className="text-white/50 w-28">Graphics</span>

@@ -440,3 +440,52 @@ h1 {
     @apply bg-background text-foreground;
   }
 }
+/* PROLED XDR 螢幕色彩與 macOS 27.3.1 毛玻璃質感強化 */
+[class*="backdrop-blur"], .mac-window {
+  backdrop-filter: blur(32px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(210%) !important;
+  box-shadow: 
+    0 28px 60px -12px rgba(0, 0, 0, 0.55),
+    0 0 1px 1px rgba(255, 255, 255, 0.18) inset !important;
+}
+
+/* 視窗開啟與切換的絲滑物理曲線 */
+@keyframes macSpringIn {
+  0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+[role="dialog"], .window-container {
+  animation: macSpringIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 自訂隱藏式捲軸（更貼近原生 macOS 滾動條） */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+/* 蘋果原生 San Francisco 字體抗鋸齒與 PROLED XDR 高對比微調 */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  user-select: none; /* 防止拖曳視窗或桌面時誤選到文字 */
+}
+
+/* 允許輸入框與終端機正常選取文字 */
+input, textarea, pre, code {
+  user-select: text;
+}
+
+/* 頂部選單列與 Dock 欄的極致通透與微光邊緣 */
+nav, header, [class*="dock"] {
+  backdrop-filter: blur(36px) saturate(220%) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(220%) !important;
+}

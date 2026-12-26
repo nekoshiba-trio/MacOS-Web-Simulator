@@ -257,13 +257,13 @@ export default function Dock() {
       id: "Github",
       label: "GitHub",
       icon: "https://s3-new.macosicons.com/macosicons/parse/GitHub_mm0mJOQEAS_lowResPng-6e5b90d2c7.png",
-      url: "https://github.com/LikhithSP",
+      url: "https://github.com/chesterhsin",
     },
     {
       id: "linkedin",
       label: "LinkedIn",
       icon: "https://s3-new.macosicons.com/macosicons/parse/LinkedIn_ZcwY6Altec_lowResPng-59b3305d8f.png",
-      url: "https://www.linkedin.com/in/likhithsp/",
+      url: "https://www.linkedin.com/in/chesterhsin/",
     },
     { divider: true },
     {
