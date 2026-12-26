@@ -32,7 +32,7 @@ const getWallpaperName = (fileName) => {
   return stem.replace(/[-_]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 };
 
-export const DEFAULT_WALLPAPER = • "/MacOS-Web-Simulator/Wallpaper/GoldenGate_6k.webp";
+export const DEFAULT_WALLPAPER = • "/Wallpaper/GoldenGate_6k.webp";
 
 export const WALLPAPERS = WALLPAPER_FILES.map((fileName) => ({
   id: `/Wallpaper/${fileName}`,
@@ -58,17 +58,20 @@ const THUMB_BY_SRC = new Map(
 /**
  * Normalizes legacy localStorage wallpaper paths (.png/.jpg/.jpeg) to optimized .webp paths.
  */
+const withBase = (p) => (typeof p === "string" && p.startsWith("/Wallpaper/") ? `/MacOS-Web-Simulator${p}` : p);
+
 export function normalizeWallpaperPath(path) {
-  if (!path || typeof path !== "string") return DEFAULT_WALLPAPER;
+  if (!path || typeof path !== "string") return withBase(DEFAULT_WALLPAPER);
   if (path.startsWith("data:") || path.startsWith("http://") || path.startsWith("https://")) {
     return path;
   }
-  if (path.startsWith(• "/MacOS-Web-Simulator/Wallpaper/")) {
-    const clean = path.split("?")[0].replace(• "/MacOS-Web-Simulator/Wallpaper/thumbs/", "").replace(• "/MacOS-Web-Simulator/Wallpaper/", "");
+  const rawPath = path.replace(/^\/MacOS-Web-Simulator/, "");
+  if (rawPath.startsWith("/Wallpaper/")) {
+    const clean = rawPath.split("?")[0].replace("/Wallpaper/thumbs/", "").replace("/Wallpaper/", "");
     const stem = clean.replace(/\.[^.]+$/, "");
-    return VALID_BY_STEM.get(stem) || DEFAULT_WALLPAPER;
+    return withBase(VALID_BY_STEM.get(stem) || DEFAULT_WALLPAPER);
   }
-  return path;
+  return withBase(path);
 }
 
 /**
@@ -76,5 +79,6 @@ export function normalizeWallpaperPath(path) {
  */
 export function getWallpaperThumb(src) {
   const normalized = normalizeWallpaperPath(src);
-  return THUMB_BY_SRC.get(normalized) || normalized;
+  const rawNorm = normalized.replace(/^\/MacOS-Web-Simulator/, "");
+  return withBase(THUMB_BY_SRC.get(rawNorm) || normalized);
 }
