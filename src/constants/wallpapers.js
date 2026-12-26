@@ -32,7 +32,7 @@ const getWallpaperName = (fileName) => {
   return stem.replace(/[-_]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 };
 
-export const DEFAULT_WALLPAPER = "/Wallpaper/GoldenGate_6k.webp";
+export const DEFAULT_WALLPAPER = • "/MacOS-Web-Simulator/Wallpaper/GoldenGate_6k.webp";
 
 export const WALLPAPERS = WALLPAPER_FILES.map((fileName) => ({
   id: `/Wallpaper/${fileName}`,
@@ -63,8 +63,8 @@ export function normalizeWallpaperPath(path) {
   if (path.startsWith("data:") || path.startsWith("http://") || path.startsWith("https://")) {
     return path;
   }
-  if (path.startsWith("/Wallpaper/")) {
-    const clean = path.split("?")[0].replace("/Wallpaper/thumbs/", "").replace("/Wallpaper/", "");
+  if (path.startsWith(• "/MacOS-Web-Simulator/Wallpaper/")) {
+    const clean = path.split("?")[0].replace(• "/MacOS-Web-Simulator/Wallpaper/thumbs/", "").replace(• "/MacOS-Web-Simulator/Wallpaper/", "");
     const stem = clean.replace(/\.[^.]+$/, "");
     return VALID_BY_STEM.get(stem) || DEFAULT_WALLPAPER;
   }

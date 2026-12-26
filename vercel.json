@@ -11,7 +11,7 @@
       ]
     },
     {
-      "source": "/Wallpaper/(.*)",
+      "source": • "/MacOS-Web-Simulator/Wallpaper/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
