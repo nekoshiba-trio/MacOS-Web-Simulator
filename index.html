@@ -5,6 +5,29 @@
     <link rel="icon" href="./icons/apple.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  <title>macOS 27.3.1 — MacBook Pro PROLED XDR</title>
+ <script>
+  (function() {
+    const BASE = '/MacOS-Web-Simulator';
+    const fix = (url) => (typeof url === 'string' && url.startsWith('/') && !url.startsWith(BASE) && !url.startsWith('//')) ? BASE + url : url;
+    const origSetAttr = Element.prototype.setAttribute;
+    Element.prototype.setAttribute = function(name, value) {
+      if ((name === 'src' || name === 'href') && this.tagName === 'IMG') value = fix(value);
+      return origSetAttr.call(this, name, value);
+    };
+    const desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      set(v) { desc.set.call(this, fix(v)); },
+      get() { return desc.get.call(this); }
+    });
+    const origSetProp = CSSStyleDeclaration.prototype.setProperty;
+    CSSStyleDeclaration.prototype.setProperty = function(prop, val, prio) {
+      if (typeof val === 'string' && val.includes('url("/')) val = val.replace(/url\("\/(?!MacOS-Web-Simulator)/g, 'url("' + BASE + '/');
+      if (typeof val === 'string' && val.includes("url('/")) val = val.replace(/url\('\/(?!MacOS-Web-Simulator)/g, "url('" + BASE + "/");
+      return origSetProp.call(this, prop, val, prio);
+    };
+  })();
+</script>
+
   </head>
   <body>
     <div id="root"></div>
