@@ -36,3 +36,11 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 )
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    const swPath = window.location.pathname.startsWith('/MacOS-Web-Simulator')
+      ? '/MacOS-Web-Simulator/sw.js'
+      : '/sw.js';
+    navigator.serviceWorker.register(swPath).catch(() => {});
+  });
+}

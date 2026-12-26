@@ -1,0 +1,15 @@
+{
+  "name": "macOS 27.3.1 — MacBook Pro PROLED XDR",
+  "short_name": "macOS 27.3.1",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "./icons/apple.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
