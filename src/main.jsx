@@ -1,4 +1,4 @@
-const BASE = '/MacOS-Web-Simulator';
+const BASE = window.location.pathname.startsWith('/MacOS-Web-Simulator') ? '/MacOS-Web-Simulator' : '';
 const fix = (url) => (typeof url === 'string' && url.startsWith('/') && !url.startsWith(BASE) && !url.startsWith('//')) ? BASE + url : url;
 const fixCss = (val) => typeof val === 'string' ? val.replace(/url\((['"]?)\/(?!MacOS-Web-Simulator)/g, 'url($1' + BASE + '/') : val;
 

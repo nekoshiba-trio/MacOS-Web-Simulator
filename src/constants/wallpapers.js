@@ -58,7 +58,9 @@ const THUMB_BY_SRC = new Map(
 /**
  * Normalizes legacy localStorage wallpaper paths (.png/.jpg/.jpeg) to optimized .webp paths.
  */
-const withBase = (p) => (typeof p === "string" && p.startsWith("/Wallpaper/") ? `/MacOS-Web-Simulator${p}` : p);
+const BASE_PREFIX = typeof window !== "undefined" && window.location.pathname.startsWith("/MacOS-Web-Simulator") ? "/MacOS-Web-Simulator" : "";
+const withBase = (p) => (typeof p === "string" && p.startsWith("/Wallpaper/") ? `${BASE_PREFIX}${p}` : p);
+
 
 export function normalizeWallpaperPath(path) {
   if (!path || typeof path !== "string") return withBase(DEFAULT_WALLPAPER);
