@@ -263,7 +263,7 @@ export default function Mail({ windowId }) {
           )}
           <div className="flex-1 min-w-0 flex flex-col justify-center py-1">
             <div className="font-bold text-[17px] leading-tight truncate text-gray-900 dark:text-white">Inbox</div>
-            <span className="text-[10px] text-gray-400 leading-none mt-0.5">Primary • 35 messages</span>
+            <span className="text-[10px] text-gray-400 leading-none mt-0.5">Primary 35 messages</span>
           </div>
           <div className="flex items-center gap-1">
             <button className={`p-1.5 rounded-lg transition ${isDarkMode ? "hover:bg-white/5 text-gray-300" : "hover:bg-black/5 text-gray-600"}`}>
